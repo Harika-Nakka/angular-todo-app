@@ -1,0 +1,90 @@
+<!-- istanbul ignore file -->
+<div class="auth-container">
+  <h2>Register</h2>
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input
+        type="text"
+        id="username"
+        formControlName="username"
+        placeholder="Enter your username"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+      />
+      <div class="error-message" *ngIf="username?.invalid && username?.touched">
+        <small *ngIf="username?.errors?.['required']">Username is required</small>
+        <small *ngIf="username?.errors?.['minlength']">Username must be at least 3 characters</small>
+        <small *ngIf="username?.errors?.['maxlength']">Username cannot exceed 30 characters</small>
+        <small *ngIf="username?.errors?.['pattern']">Only uppercase letters, lowercase letters, - and _ are allowed</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        formControlName="email"
+        placeholder="Enter your email"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        (blur)="onEmailBlur()"
+      />
+      <div class="error-message" *ngIf="email?.invalid && email?.touched">
+        <small *ngIf="email?.errors?.['required']">Email is required</small>
+        <small *ngIf="email?.errors?.['email']">Please enter a valid email</small>
+        <small *ngIf="email?.errors?.['emailComDomain']">Only .com emails are allowed</small>
+        <small *ngIf="email?.errors?.['custom']">{{ emailError }}</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone Number</label>
+      <input
+        type="tel"
+        id="phone"
+        formControlName="phone"
+        placeholder="Enter your phone number"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        (blur)="onPhoneBlur()"
+      />
+      <div class="error-message" *ngIf="phone?.invalid && phone?.touched">
+        <small *ngIf="phone?.errors?.['required']">Phone number is required</small>
+        <small *ngIf="phone?.errors?.['pattern']">Phone must be 10 digits starting with 6, 7, 8, or 9</small>
+        <small *ngIf="phone?.errors?.['custom']">{{ phoneError }}</small>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        formControlName="password"
+        placeholder="Enter your password"
+        autocomplete="new-password"
+        autocapitalize="off"
+        spellcheck="false"
+      />
+      <div class="error-message" *ngIf="password?.invalid && password?.touched">
+        <small *ngIf="password?.errors?.['required']">Password is required</small>
+        <small *ngIf="password?.errors?.['strongPassword']">{{ password?.errors?.['strongPassword'] }}</small>
+      </div>
+    </div>
+
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <button type="submit" [disabled]="isLoading">
+      {{ isLoading ? 'Registering...' : 'Register' }}
+    </button>
+  </form>
+
+  <p class="switch-link">
+    Already have an account? <a routerLink="/login">Login</a>
+  </p>
+</div>

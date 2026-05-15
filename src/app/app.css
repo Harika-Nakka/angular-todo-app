@@ -1,0 +1,62 @@
+.container {
+  max-width: 500px;
+  margin: 40px auto;
+  font-family: Arial;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+}
+
+.logout {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+}
+
+.add-todo {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  border-bottom: 1px solid #ddd;
+  padding: 8px;
+}
+
+.view, .edit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.completed span {
+  text-decoration: line-through;
+  color: gray;
+}
+
+button {
+  margin-left: 5px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.delete {
+  background: red;
+  color: white;
+  border: none;
+}

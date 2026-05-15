@@ -1,0 +1,56 @@
+<!-- istanbul ignore file -->
+<div class="container">
+  <div class="header">
+    <h1>Todo App</h1>
+    <button type="button" class="logout" (click)="logout()">Logout</button>
+  </div>
+
+  <!-- Add Todo -->
+  <div class="add-todo">
+    <input type="text" placeholder="Enter todo" [(ngModel)]="newTodoTitle" />
+    <button type="button" (click)="addTodo()">Add</button>
+  </div>
+
+  <ul>
+    <li *ngFor="let todo of todos" [class.completed]="todo.completed">
+
+      <!-- VIEW MODE -->
+      <div *ngIf="!todo.isEditing" class="view">
+        <span (click)="toggleCompleted(todo)">
+          {{ todo.title }}
+        </span>
+
+        <div>
+          <button type="button" (click)="startEdit(todo)">Edit</button>
+          <button type="button" class="delete" (click)="deleteTodo(todo.id)">Delete</button>
+        </div>
+      </div>
+
+      <!-- EDIT MODE -->
+      <div *ngIf="todo.isEditing" class="edit">
+        <input
+          type="text"
+          [(ngModel)]="todo.editTitle"
+          name="editTitle{{todo.id}}"
+        />
+
+        <label>
+          <input
+            type="checkbox"
+            [(ngModel)]="todo.completed"
+            name="completed{{todo.id}}"
+          />
+          Completed
+        </label>
+
+        <div>
+          <button type="button" (click)="saveEdit(todo)" class="save">Save</button>
+          <button type="button" (click)="cancelEdit(todo)" class="cancel">Cancel</button>
+        </div>
+      </div>
+
+    </li>
+  </ul>
+
+  <p *ngIf="todos.length === 0">No todos found</p>
+</div>
